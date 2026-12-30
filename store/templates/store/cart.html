@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Cart</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<style>body{font-family:sans-serif;max-width:800px;margin:40px auto;padding:20px}.row{display:flex;gap:20px;align-items:center;border-bottom:1px solid #eee;padding:15px 0}img{width:80px;height:80px;object-fit:cover;border-radius:10px}.remove{display:inline-block;margin-top:10px;padding:7px 16px;border:1px solid #e75480;border-radius:25px;color:#e75480;background:#fff;font-size:14px}
+.remove:hover{background:#e75480;color:#fff}</style></head>
+<body><a href="/">← Continue shopping</a><h1>Your Cart</h1>
+{% for item in items %}
+<div class="row"><img src="{{ item.product.image_url }}">
+<div><h3>{{ item.product.name }}</h3>
+<p>₹{{ item.product.price }}
+<span class="qty-box">
+<a class="qty-btn" href="{% url 'update_cart' item.product.pk 'minus' %}">−</a>
+<b>{{ item.qty }}</b>
+<a class="qty-btn" href="{% url 'update_cart' item.product.pk 'plus' %}">+</a>
+</span></p>
+<b>₹{{ item.subtotal }}</b></div>
+<a class="remove" href="{% url 'remove_from_cart' item.product.pk %}">Remove</a>
+</div>
+{% empty %}<p>Cart empty undi.</p>{% endfor %}
+<h2>Total: ₹{{ total }}</h2>
+<a href="{% url 'checkout' %}" class="btn">Checkout</a>
+</body></html>

@@ -1,0 +1,160 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Handmade Store - Shop Beautiful Handmade Products</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <a href="#" class="logo">🧶 Handmade<span>Store</span></a>
+  <nav>
+    
+    <a href="#home" class="active">Home</a>
+    <a href="#shop">Shop</a>
+    <a href="#categories">Categories</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    
+  </nav>
+ <div class="nav-icons">
+    <a href="#">🔍</a>
+    <a href="#">❤ <span class="badge">3</span></a>
+    <a href="{% url 'cart' %}">🛒</a>
+    <a href="#shop" class="btn-small">Shop Now</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <p class="tag">✨ 100% Handmade With Love</p>
+    <h1>Beautiful Handmade<br>Products For Your Home</h1>
+    <p class="subtitle">Coasters, blankets, bags, decor and gifts made by hand. Unique pieces you won't find in mass-produced stores.</p>
+    <div class="hero-btns">
+      <a href="#shop" class="btn">Shop Collection →</a>
+      <a href="#categories" class="btn-outline">View Categories</a>
+    </div>
+    <div class="stats">
+      <div><strong>500+</strong><span>Happy Customers</span></div>
+      <div><strong>120+</strong><span>Products</span></div>
+      <div><strong>4.9★</strong><span>Rating</span></div>
+    </div>
+  </div>
+  <div class="hero-img">
+    <img src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?w=900" alt="Handmade products">
+    <div class="floating-card">🌻 Bestseller<br><strong>Sunflower Coasters</strong><br>₹399 <s>₹599</s></div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section" id="categories">
+  <h2>Shop By Category</h2>
+  <p class="section-sub">Find something for every corner of your home</p>
+  <div class="categories">
+    <div class="cat-card"><span>🧶</span><h3>Crochet</h3><p>45 Products</p></div>
+    <div class="cat-card"><span>🏠</span><h3>Home Decor</h3><p>32 Products</p></div>
+    <div class="cat-card"><span>👜</span><h3>Bags</h3><p>18 Products</p></div>
+    <div class="cat-card"><span>🎁</span><h3>Gifts</h3><p>25 Products</p></div>
+    <div class="cat-card"><span>👶</span><h3>Baby</h3><p>20 Products</p></div>
+    <div class="cat-card"><span>🌸</span><h3>Accessories</h3><p>30 Products</p></div>
+  </div>
+</section>
+
+<!-- SHOP -->
+<section class="section shop" id="shop">
+  <h2>Featured Products</h2>
+  <p class="section-sub">Handpicked bestsellers loved by customers</p>
+
+  <div class="filters">
+    <button class="active">All</button><button>Coasters</button><button>Blankets</button>
+    <button>Bags</button><button>Decor</button><button>Gifts</button>
+  </div>
+
+  <div class="products">
+    {% for product in products %}
+<article class="card">
+  <div class="card-img">
+    {% if product.is_bestseller %}<span class="label">Bestseller</span>{% endif %}
+    <span class="heart">❤</span>
+    <a href="{% url 'product_detail' product.pk %}"><img src="{{ product.image_url }}" alt="{{ product.name }}"></a>  </div>
+  <div class="card-body">
+    <p class="cat">{{ product.category }}</p>
+   <h3><a href="{% url 'product_detail' product.pk %}">{{ product.name }}</a></h3>
+    <p class="stars">★★★★★ <span>(124)</span></p>
+    <div class="price-row">
+      <p class="price">₹{{ product.price }} {% if product.old_price %}<s>₹{{ product.old_price }}</s>{% endif %}</p>
+      <button>Add +</button>
+    </div>
+  </div>
+</article>
+{% endfor %}
+    <!-- Card 1 -->
+    
+    <!-- Card 2 -->
+    
+    <!-- Card 3 -->
+    
+    <!-- Card 4 -->
+    
+    <!-- Card 5 -->
+    
+    <!-- Card 6 -->
+    
+    <!-- Card 7 -->
+    
+    <!-- Card 8 -->
+    
+  </div>
+</section>
+
+<!-- OFFER BANNER -->
+<section class="banner">
+  <div><h2>Festive Sale - Up To 40% OFF 🎉</h2><p>Free shipping on orders above ₹999</p></div>
+  <a href="#shop" class="btn white">Grab Offer</a>
+</section>
+
+<!-- WHY US -->
+<section class="section" id="about">
+  <h2>Why Shop With Us?</h2>
+  <div class="features">
+    <div><span>🚚</span><h3>Fast Delivery</h3><p>Ships in 2-3 days across India</p></div>
+    <div><span>💝</span><h3>Made To Order</h3><p>Custom colors available</p></div>
+    <div><span>🔒</span><h3>Secure Payment</h3><p>UPI, Cards & COD</p></div>
+    <div><span>↩️</span><h3>Easy Returns</h3><p>7-day easy replacement</p></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section reviews">
+  <h2>Customer Reviews</h2>
+  <div class="review-grid">
+    <div class="review"><p class="stars">★★★★★</p><p>"Quality is amazing! Coasters look exactly like photos."</p><strong>Priya S.</strong><span>Mumbai</span></div>
+    <div class="review"><p class="stars">★★★★★</p><p>"Ordered blanket for my baby. So soft and beautiful."</p><strong>Ananya R.</strong><span>Hyderabad</span></div>
+    <div class="review"><p class="stars">★★★★★</p><p>"Perfect gift. Packaging was so cute!"</p><strong>Kavya M.</strong><span>Bangalore</span></div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter" id="contact">
+  <h2>Get 10% OFF Your First Order</h2>
+  <p>Join our newsletter for new launches and offers</p>
+  <form><input type="email" placeholder="Enter your email"><button>Subscribe</button></form>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div><h3>🧶 HandmadeStore</h3><p>Beautiful handmade products made with love in India.</p></div>
+    <div><h4>Shop</h4><a href="#">Coasters</a><a href="#">Blankets</a><a href="#">Bags</a><a href="#">Decor</a></div>
+    <div><h4>Help</h4><a href="#">Track Order</a><a href="#">Returns</a><a href="#">Shipping</a><a href="#">FAQ</a></div>
+    <div><h4>Contact</h4><p>hello@handmadestore.in</p><p>+91 98765 43210</p><p>Instagram • YouTube • Pinterest</p></div>
+  </div>
+  <p class="copy">© 2026 HandmadeStore. Made with HTML & CSS.</p>
+</footer>
+</body>
+</html>
