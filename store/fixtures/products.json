@@ -1,0 +1,6 @@
+[
+{"model":"store.product","pk":1,"fields":{"name":"Sunflower Coasters - Set of 4","category":"Coasters","price":349,"old_price":499,"image_url":"https://loommakers.com/wp-content/uploads/2026/12/crochet-sunflower-coasters-set-768x768.jpg","is_bestseller":true,"created_at":"2026-12-30T10:00:00Z"}},
+{"model":"store.product","pk":2,"fields":{"name":"Granny Square Blanket","category":"Blankets","price":1499,"old_price":1999,"image_url":"https://cdn.buymeacoffee.com/uploads/project_updates/2024/03/f2a281cd5cb9ab5f84758d333b8f5313.jpg","is_bestseller":true,"created_at":"2026-12-30T10:01:00Z"}},
+{"model":"store.product","pk":3,"fields":{"name":"Crochet Tote Bag","category":"Bags","price":699,"old_price":999,"image_url":"https://casolia.com/img/image17_best-selling-crochet-items-ideas_practical-crochet-bags.jpg","is_bestseller":false,"created_at":"2026-12-30T10:02:00Z"}},
+{"model":"store.product","pk":4,"fields":{"name":"Flower Pillow Cover","category":"Home Decor","price":449,"old_price":649,"image_url":"https://jewelryblissful.com/wp-content/uploads/2026/11/crochet-crafts-project-11-1.webp","is_bestseller":false,"created_at":"2026-12-30T10:03:00Z"}}
+]
